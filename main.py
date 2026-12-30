@@ -1,18 +1,23 @@
 """Glovebox Tables Co -- Strangers Build Log, day 2 of 3.
 
-Three days, strangers building in turns: on day 2 a stranger's
-messy-receipt rows were answered, one clean row it had over-flagged
-was corrected, and the buyer's guide was handed to the last stranger.
-This program writes the day-2 stamped text verbatim to
-/output/entry.txt, unfinished until day 3 puts it on sale.
+Three days, strangers building in turns. Day 1 (TICKET) handed the
+messy-receipt rows to a stranger; day 2 (TUNNEL) answers that
+stranger, corrects the one clean row it over-flagged, and hands the
+buyer's one-page guide to the last stranger. Day 3 will put the
+finished thing on sale, so this entry still ends "Not finished".
 
-The text is embedded as a triple-quoted string: it contains double
-quotes and single quotes but no triple quote, so nothing needs
-escaping, and the real newlines stay visible for auditing. The
-closing quotes sit immediately after the final period so no
-trailing newline sneaks in. Watch the traps a helpful editor might
-"fix": each ellipsis is a single character, so the text is 990
-characters but more UTF-8 bytes, and 18.4 keeps one decimal.
+This program writes the day-2 stamped text verbatim to
+/output/entry.txt. The text is embedded as a triple-quoted literal:
+it contains single and double quotes but no triple quote, so no
+escaping is needed and every real newline stays visible for audit.
+The closing quotes sit flush against the final period, which keeps
+a trailing newline out of the output.
+
+Traps for a helpful editor, all deliberate in the stamped text:
+each ellipsis is the single character U+2026 (not three dots), so
+the entry is 990 characters but more UTF-8 bytes; 18.4 keeps one
+decimal place; and the corrected row ends in "OK" while the other
+messy rows stay exactly as the stranger left them.
 """
 
 import hashlib
@@ -25,15 +30,21 @@ Day 2, TUNNEL. Iman strangers lead 29Dec, a stranger, made "Six messy receipt li
 Not finished: day 3 of 3 is next."""
 
 
+EXPECTED_LENGTH = 990
 EXPECTED_SHA256 = (
     "c09b2df547539a684b5abadeff8876bcfd8afa19e4d4bd69ac851f6678f161af"
 )
 
 
 def validate(entry: str) -> None:
-    """Fail loudly if the stamped text drifts by even one character."""
-    assert 1 <= len(entry) <= 1000, len(entry)
-    assert len(entry) == 990, len(entry)
+    """Fail loudly if the stamped text drifts by even one character.
+
+    Length alone would miss a same-length substitution (for example
+    18.4 "tidied" to 18.40 is longer, but CHECK swapped back in for
+    OK keeps a plausible length), so the SHA-256 of the UTF-8 bytes
+    is checked as well. Both must match before anything is written.
+    """
+    assert len(entry) == EXPECTED_LENGTH, len(entry)
     digest = hashlib.sha256(entry.encode("utf-8")).hexdigest()
     assert digest == EXPECTED_SHA256, digest
 
@@ -41,6 +52,8 @@ def validate(entry: str) -> None:
 def main() -> None:
     validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
+    # newline="" disables newline translation so the five lines are
+    # written exactly as stamped, with no trailing newline added.
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
 
