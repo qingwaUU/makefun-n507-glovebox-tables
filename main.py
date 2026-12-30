@@ -1,10 +1,18 @@
 """Glovebox Tables Co -- Strangers Build Log, day 2 of 3.
 
-Writes the day-2 stamped text verbatim to /output/entry.txt.
-The text sits in a triple-quoted string: it holds double and single
-quotes but no triple quote, so nothing needs escaping and the real
-newlines stay visible for auditing. Closing quotes sit right after
-the final period so no trailing newline sneaks in.
+Three days, strangers building in turns: on day 2 a stranger's
+messy-receipt rows were answered, one clean row it had over-flagged
+was corrected, and the buyer's guide was handed to the last stranger.
+This program writes the day-2 stamped text verbatim to
+/output/entry.txt, unfinished until day 3 puts it on sale.
+
+The text is embedded as a triple-quoted string: it contains double
+quotes and single quotes but no triple quote, so nothing needs
+escaping, and the real newlines stay visible for auditing. The
+closing quotes sit immediately after the final period so no
+trailing newline sneaks in. Watch the traps a helpful editor might
+"fix": each ellipsis is a single character, so the text is 990
+characters but more UTF-8 bytes, and 18.4 keeps one decimal.
 """
 
 import hashlib
