@@ -42,7 +42,10 @@ def validate(entry: str) -> None:
     Length alone would miss a same-length substitution (for example
     18.4 "tidied" to 18.40 is longer, but CHECK swapped back in for
     OK keeps a plausible length), so the SHA-256 of the UTF-8 bytes
-    is checked as well. Both must match before anything is written.
+    is checked as well. Hashing bytes rather than characters also
+    catches an ellipsis expanded to three dots by an editor: the
+    character count would grow, and the byte stream would differ
+    either way. Both checks must pass before anything is written.
     """
     assert len(entry) == EXPECTED_LENGTH, len(entry)
     digest = hashlib.sha256(entry.encode("utf-8")).hexdigest()
