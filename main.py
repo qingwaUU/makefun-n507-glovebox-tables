@@ -23,7 +23,16 @@ messy rows stay exactly as the stranger left them; and the text
 ends mid-sentence at "I kept every line" with no full stop,
 because the stamped log hit its 1000-character cap before the
 sale lines. That truncation is part of the record -- do not
-"finish" the sentence or append the listing details.
+"finish" the sentence or append the listing details. The $29
+price therefore lives only in this docstring and the README,
+never in ENTRY: the entry is the stamped log itself, and adding
+the price to it would falsify the record the strangers built.
+
+Validation runs before the output directory is even created, so a
+drifted text cannot leave a stale or partial entry behind; the
+length check runs first because its failure message (the actual
+count) points straight at an insertion or deletion, while a hash
+mismatch at the right length means a same-length substitution.
 """
 
 import hashlib
